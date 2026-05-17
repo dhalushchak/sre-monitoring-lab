@@ -1,6 +1,9 @@
 global:
   scrape_interval: 15s
 
+remote_write:
+  - url: "http://victoriametrics:8428/api/v1/write"
+
 rule_files:
   - "/etc/prometheus/rules/*.yml"
 
@@ -20,3 +23,6 @@ scrape_configs:
     static_configs:
       - targets:
           - "node-exporter:9100"
+    relabel_configs:
+      - target_label: instance
+        replacement: "my-laptop"
