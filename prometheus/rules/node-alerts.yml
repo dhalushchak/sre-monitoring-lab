@@ -1,6 +1,7 @@
 groups:
   - name: node-alerts
     rules:
+
       - alert: HighCPUUsage
         expr: 100 * (1 - avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))) > 80
         for: 1m
@@ -9,3 +10,12 @@ groups:
         annotations:
           summary: "High CPU usage detected"
           description: "CPU usage is above 80% for more than 1 minute"
+
+      - alert: NodeExporterDown
+        expr: up{job="node-exporter"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node exporter is down"
+          description: "Prometheus cannot scrape node-exporter"
